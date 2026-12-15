@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AllNet Load PH</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c1424;color:white;font-family:Arial,sans-serif;padding:20px}
+h2{margin-bottom:5px}
+.muted{color:#9ba9bd;font-size:13px}
+.card{background:#18263b;padding:18px;border-radius:16px;margin:16px 0}
+.balance{font-size:30px;font-weight:bold;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+button{border:0;border-radius:12px;padding:15px;background:#263a55;color:white;font-weight:bold}
+button.active{background:#087fca;outline:2px solid #54baff}
+input{width:100%;padding:15px;border:1px solid #354760;border-radius:12px;background:#18263b;color:white;margin:12px 0}
+.primary{width:100%;background:#087fca;margin-top:15px}
+</style>
+</head>
+<body>
+<h2>⚡ AllNet Load PH</h2>
+<p class="muted">Your everyday loading partner.</p>
+
+<div class="card">
+<div class="muted">WALLET BALANCE</div>
+<div class="balance">₱0.00</div>
+<div class="muted">Demo balance · Not for actual payment</div>
+</div>
+
+<h3>Choose Network</h3>
+<div class="grid" id="networks">
+<button onclick="choose(this,'Globe')">Globe</button>
+<button onclick="choose(this,'TM')">TM</button>
+<button onclick="choose(this,'Smart')">Smart</button>
+<button onclick="choose(this,'TNT')">TNT</button>
+<button onclick="choose(this,'DITO')">DITO</button>
+<button onclick="choose(this,'GOMO')">GOMO</button>
+</div>
+
+<h3>Mobile Number</h3>
+<input id="number" type="tel" placeholder="09XXXXXXXXX" maxlength="11">
+
+<h3>Choose Load Amount</h3>
+<div class="grid" id="amounts">
+<button onclick="amount(this,10)">₱10</button>
+<button onclick="amount(this,20)">₱20</button>
+<button onclick="amount(this,50)">₱50</button>
+<button onclick="amount(this,100)">₱100</button>
+<button onclick="amount(this,200)">₱200</button>
+<button onclick="amount(this,500)">₱500</button>
+</div>
+
+<div class="card">
+<div class="muted">ORDER SUMMARY</div>
+<p id="summary">Select a network and amount.</p>
+</div>
+
+<button class="primary" onclick="order()">PLACE ORDER</button>
+<p class="muted" style="text-align:center">
+AllNet Load PH · Customer Service
+</p>
+
+<script>
+let network='', price=0;
+function choose(btn,name){
+network=name;
+document.querySelectorAll('#networks button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+update();
+}
+function amount(btn,value){
+price=value;
+document.querySelectorAll('#amounts button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+update();
+}
+function update(){
+document.getElementById('summary').textContent=
+network && price ? network+' · ₱'+price : 'Select a network and amount.';
+}
+function order(){
+const number=document.getElementById('number').value;
+if(!network || !price || !/^09\d{9}$/.test(number)){
+alert('Please select a network, amount and valid mobile number.');
+return;
+}
+alert('Demo only. Ordering will be enabled after the secure order system is connected.');
+}
+if(window.Telegram?.WebApp){
+Telegram.WebApp.ready();
+Telegram.WebApp.expand();
+}
+</script>
+</body>
+  </html>
+  
